@@ -15,7 +15,7 @@ const EXPECTED = 1024;
 const here = dirname(fileURLToPath(import.meta.url));
 const source = join(here, "assets", "entry.png");
 
-function fail(message: string): never {
+function fail(message) {
   throw new Error(`entry.png validation failed: ${message}`);
 }
 
@@ -50,13 +50,8 @@ for (let i = 0; i < iend.length; i++) {
   }
 }
 
-let outDir = "/output";
-try {
-  mkdirSync(outDir, { recursive: true });
-} catch {
-  outDir = join(here, "output");
-  mkdirSync(outDir, { recursive: true });
-}
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
 
 const destination = join(outDir, "entry.png");
 copyFileSync(source, destination);
